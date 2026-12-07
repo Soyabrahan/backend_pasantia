@@ -17,7 +17,7 @@ export class PaseService {
     ) { }
 
     async create(createPaseDto: any, userId?: number) {
-        const { equipos, solicitud, vehiculoId, ...paseData } = createPaseDto;
+        const { equipos, solicitud, ...paseData } = createPaseDto;
 
         try {
             // Save Pase
@@ -129,6 +129,7 @@ export class PaseService {
             .leftJoinAndSelect('pase.conductor', 'conductor').withDeleted()
             .leftJoinAndSelect('pase.autorizador', 'autorizador').withDeleted()
             .leftJoinAndSelect('pase.despachador', 'despachador').withDeleted()
+            .leftJoinAndSelect('pase.vehiculo', 'vehiculo').withDeleted()
             .leftJoinAndSelect('pase.destino', 'destino').withDeleted()
             .leftJoinAndSelect('pase.equiposPases', 'equiposPases').withDeleted()
             .leftJoinAndSelect('equiposPases.equipo', 'equipo').withDeleted()
@@ -148,6 +149,7 @@ export class PaseService {
             .leftJoinAndSelect('pase.conductor', 'conductor').withDeleted()
             .leftJoinAndSelect('pase.autorizador', 'autorizador').withDeleted()
             .leftJoinAndSelect('pase.despachador', 'despachador').withDeleted()
+            .leftJoinAndSelect('pase.vehiculo', 'vehiculo').withDeleted()
             .leftJoinAndSelect('pase.destino', 'destino').withDeleted()
             .leftJoinAndSelect('pase.equiposPases', 'equiposPases').withDeleted()
             .leftJoinAndSelect('equiposPases.equipo', 'equipo').withDeleted()
